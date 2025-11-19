@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merge Sort - EasyAlgo</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Merge Sort</h1>
+        <p>Learn how Merge Sort works.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="merge-sort">
+            <h2>What is Merge Sort?</h2>
+            <p>Merge Sort is an efficient, stable, comparison-based sorting algorithm that uses the divide and conquer technique to sort an array. It divides the array into halves, sorts them, and then merges the sorted halves.</p>
+
+            <h3>Algorithm Steps:</h3>
+            <ol>
+                <li>If the array is of size 0 or 1, it is already sorted.</li>
+                <li>Divide the unsorted array into two approximately equal halves.</li>
+                <li>Sort each half recursively.</li>
+                <li>Merge the two sorted halves into a single sorted array.</li>
+            </ol>
+
+            <h3>Time Complexity:</h3>
+            <p>Best Case: O(n log n), Average Case: O(n log n), Worst Case: O(n log n)</p>
+
+            <br/>
+            <img src="./merge-sort-450 pic.jpg"/>
+            <br/>
+            <br/>
+            <img src="./merge-sort-400 gif.gif"/>
+            <br/>
+
+            <h3>Code Example:</h3>
+            <pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+void merge(int arr[], int left, int mid, int right) {
+    int n1 = mid - left + 1;
+    int n2 = right - mid;
+
+    int L[n1], R[n2];
+
+    for (int i = 0; i &lt; n1; i++)
+        L[i] = arr[left + i];
+    for (int j = 0; j &lt; n2; j++)
+        R[j] = arr[mid + 1 + j];
+
+    int i = 0, j = 0, k = left;
+    while (i &lt; n1 &amp;&amp; j &lt; n2) {
+        if (L[i] &lt;= R[j]) {
+            arr[k] = L[i];
+            i++;
+        } else {
+            arr[k] = R[j];
+            j++;
+        }
+        k++;
+    }
+
+    while (i &lt; n1) {
+        arr[k] = L[i];
+        i++;
+        k++;
+    }
+
+    while (j &lt; n2) {
+        arr[k] = R[j];
+        j++;
+        k++;
+    }
+}
+
+void mergeSort(int arr[], int left, int right) {
+    if (left &lt; right) {
+        int mid = left + (right - left) / 2;
+
+        mergeSort(arr, left, mid);
+        mergeSort(arr, mid + 1, right);
+        merge(arr, left, mid, right);
+    }
+}
+
+int main() {
+    int arr[] = {38, 27, 43, 3, 9, 82, 10};
+    int arr_size = sizeof(arr) / sizeof(arr[0]);
+
+    mergeSort(arr, 0, arr_size - 1);
+
+    cout &lt;&lt; "Sorted array: ";
+    for (int i = 0; i &lt; arr_size; i++)
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    return 0;
+}
+            </pre>
+
+            <h3>Example:</h3>
+            <p>Consider the array [38, 27, 43, 3, 9, 82, 10]. Merge Sort will divide the array until each subarray contains one element, and then it will merge them back together in sorted order.</p>
+        </section>
+    </main>
+    <footer>
+        <p> Understand Algorithm With Ease</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insertion Sort - EasyAlgo</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Insertion Sort</h1>
+        <p>Learn how Insertion Sort works.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="insertion-sort">
+            <h2>What is Insertion Sort?</h2>
+            <p>Insertion Sort is a simple sorting algorithm that builds the final sorted array one item at a time. It is much less efficient on large lists than more advanced algorithms such as quicksort, heapsort, or merge sort.</p>
+
+            <h3>Algorithm Steps:</h3>
+            <ol>
+                <li>Start with the second element. Compare it with the first element.</li>
+                <li>If it is smaller, insert it before the first element.</li>
+                <li>Continue to the next element and repeat the process until the array is sorted.</li>
+            </ol>
+
+            <h3>Time Complexity:</h3>
+            <p>Best Case: O(n), Average Case: O(n²), Worst Case: O(n²)</p>
+
+            <br/>
+            <img src="./Insertion-sort-example.gif"/>
+            <br/>
+
+            <h3>Code Example:</h3>
+            <pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+void insertionSort(int arr[], int n) {
+    for (int i = 1; i &lt; n; i++) {
+        int key = arr[i];
+        int j = i - 1;
+
+        // Move elements of arr[0..i-1], that are greater than key,
+        // to one position ahead of their current position
+        while (j &gt;= 0 &amp;&amp; arr[j] &gt; key) {
+            arr[j + 1] = arr[j];
+            j = j - 1;
+        }
+        arr[j + 1] = key;
+    }
+}
+
+int main() {
+    int arr[] = {12, 11, 13, 5, 6};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    insertionSort(arr, n);
+
+    cout &lt;&lt; "Sorted array: ";
+    for (int i = 0; i &lt; n; i++)
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    return 0;
+}
+            </pre>
+
+            <h3>Example:</h3>
+            <p>Consider the array [12, 11, 13, 5, 6]. Insertion Sort will compare and insert elements into their correct position one at a time.</p>
+        </section>
+    </main>
+    <footer>
+        <p> Understand Algorithm With Ease</p>
+    </footer>
+</body>
+</html>

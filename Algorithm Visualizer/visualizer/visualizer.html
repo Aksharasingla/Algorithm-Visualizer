@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EasyAlgo - Algorithm Visualizer</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+    <h1>Algorithm Visualizer</h1>
+    <p>Select an algorithm and input your data to visualize it dynamically.</p>
+</header>
+
+<nav>
+    <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+    </ul>
+</nav>
+
+<div class="controls">
+    <label for="algorithm">Select Algorithm:</label>
+    <select id="algorithm">
+        <!-- Sorting -->
+        <option value="bubbleSort">Bubble Sort</option>
+        <option value="selectionSort">Selection Sort</option>
+        <option value="insertionSort">Insertion Sort</option>
+        <option value="mergeSort">Merge Sort</option>
+        <option value="quickSort">Quick Sort</option>
+        <!-- Searching -->
+        <option value="linearSearch">Linear Search</option>
+        <option value="binarySearch">Binary Search</option>
+        <!-- Linked List -->
+        <option value="linkedListInsert">Linked List Insert</option>
+        <option value="linkedListDelete">Linked List Delete</option>
+        <option value="linkedListSearch">Linked List Search</option>
+        <option value="linkedListSort">Linked List Sort</option>
+        <!-- Binary Tree -->
+        <option value="binaryTreeTraversalPre">Binary Tree Pre-order</option>
+        <option value="binaryTreeTraversalIn">Binary Tree In-order</option>
+        <option value="binaryTreeTraversalPost">Binary Tree Post-order</option>
+        <!-- Other -->
+        <option value="trappingWater">Trapping Rain Water</option>
+    </select>
+</div>
+
+<div class="controls">
+    <label for="dataInput">Enter Data:</label>
+    <input type="text" id="dataInput" placeholder="">
+</div>
+
+<div class="controls" id="targetContainer" style="display:none;">
+    <label for="targetInput">Enter Target:</label>
+    <input type="text" id="targetInput" placeholder="">
+</div>
+
+<div class="controls">
+    <button id="visualizeBtn">Visualize</button>
+</div>
+
+<div id="visualizer" class="visualizer"></div>
+
+<div class="visualizer-legend">
+    <span class="legend-box" style="background-color:#4CAF50;"></span> Normal Node
+    <span class="legend-box" style="background-color:#ff4d4d;"></span> Active Node
+    <span class="legend-box" style="background-color:#2196F3;"></span> Target Node
+    <span class="legend-box" style="background-color:#FFC107;"></span> Neighbor / Candidate
+    <span class="legend-box" style="background-color:#B0BEC5;"></span> Visited Node
+</div>
+
+<script src="visualizer.js"></script>
+</body>
+</html>

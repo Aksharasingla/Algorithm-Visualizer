@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Linked List - EasyAlgo</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Search Linked List</h1>
+        <p>Learn how to search elements in a linked list.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="sortll.html">Sorting in Linked List</a></li>
+            <li><a href="insertll.html">Insertion in Linked List</a></li>
+            <li><a href="deletell.html">Deletion in Linked List</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="search-ll">
+            <h2>Searching in a Linked List</h2>
+            <p>Searching in a linked list can be done using Linear Search or more advanced methods like Binary Search (if the list is sorted).</p>
+
+            <h3>Linear Search:</h3>
+            <p>Iterate through each node, checking if the value matches the target value. This is O(n) time complexity.</p>
+
+            <h3>Example:</h3>
+            <p>To find the value '3' in the list: 1 -> 2 -> 3 -> 4, the search will return the node containing '3'.</p>
+
+            
+
+            <h3>Code Example (Linear Search):</h3>
+            <pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+// Definition for singly-linked list.
+struct ListNode {
+    int val;
+    ListNode *next;
+    ListNode(int x) : val(x), next(nullptr) {}
+};
+
+// Function to search for a value in the linked list using Linear Search
+ListNode* linearSearch(ListNode* head, int target) {
+    ListNode* current = head;
+    while (current) {
+        if (current->val == target) {
+            return current; // Return the node if found
+        }
+        current = current->next; // Move to the next node
+    }
+    return nullptr; // Return nullptr if not found
+}
+
+int main() {
+    // Creating a linked list: 1 -> 2 -> 3 -> 4
+    ListNode* head = new ListNode(1);
+    head->next = new ListNode(2);
+    head->next->next = new ListNode(3);
+    head->next->next->next = new ListNode(4);
+
+    // General case: Search for a value in the linked list
+    int target = 3; // Change this value to test with different targets
+    ListNode* result = linearSearch(head, target);
+
+    if (result) {
+        cout &lt;&lt; "Found: " &lt;&lt; result->val &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Value not found." &lt;&lt; endl;
+    }
+
+    // Clean up the linked list (not shown for brevity)
+    return 0;
+}
+            </pre>
+        </section>
+    </main>
+    <footer>
+        <p> Understand Algorithm With Ease</p>
+    </footer>
+</body>
+</html>

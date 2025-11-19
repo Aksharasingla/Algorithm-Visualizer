@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-order Traversal - EasyAlgo</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Pre-order Traversal</h1>
+        <p>Learn how to perform pre-order traversal on a binary tree.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="in.html">In-order Traversal</a></li>
+            <li><a href="post.html">Post-order Traversal</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="pre-order">
+            <h2>Pre-order Traversal</h2>
+            <p>In pre-order traversal, the nodes are recursively visited in this order: root, left subtree, right subtree.</p>
+
+            <h3>Example Tree:</h3>
+            <pre>
+                1
+               / \
+              2   3
+             / \
+            4   5
+            </pre>
+            <p>The pre-order traversal of this tree is: 1, 2, 4, 5, 3.</p>
+
+            <br/>
+            <img src="./pre-order-traversal2.gif"/>
+            <br/>
+            <br/>
+            <img src="./pre_final.gif"/>
+            <br/>
+
+            <h3>Pre-order Traversal Code in C++</h3>
+            <pre>
+<code>
+#include &lt;iostream&gt;
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+
+void preOrder(Node* node) {
+    if (node == NULL) return;            // Base case: if the node is NULL
+    cout &lt;&lt; node-&gt;data &lt;&lt; " "; // Print the root data
+    preOrder(node-&gt;left);              // Traverse the left subtree
+    preOrder(node-&gt;right);             // Traverse the right subtree
+}
+
+// Example usage
+int main() {
+    Node* root = new Node{1, nullptr, nullptr};
+    root-&gt;left = new Node{2, nullptr, nullptr};
+    root-&gt;right = new Node{3, nullptr, nullptr};
+    root-&gt;left-&gt;left = new Node{4, nullptr, nullptr};
+    root-&gt;left-&gt;right = new Node{5, nullptr, nullptr};
+
+    cout &lt;&lt; "Pre-order traversal of binary tree: ";
+    preOrder(root);
+    cout &lt;&lt; endl;
+
+    return 0;
+}
+</code>
+            </pre>
+        </section>
+    </main>
+    <footer>
+        <p> Understand Algorithm With Ease</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bubble Sort - EasyAlgo</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Bubble Sort</h1>
+        <p>Learn how Bubble Sort works.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="bubble-sort">
+            <h2>What is Bubble Sort?</h2>
+            <p>Bubble Sort is a simple sorting algorithm that repeatedly steps through the list, compares adjacent elements, and swaps them if they are in the wrong order. This process is repeated until the list is sorted.</p>
+            
+            <h3>Algorithm Steps:</h3>
+            <ol>
+                <li>Start at the beginning of the array.</li>
+                <li>Compare the current element with the next element.</li>
+                <li>If the current element is greater than the next element, swap them.</li>
+                <li>Move to the next element and repeat the process.</li>
+                <li>Repeat the above steps until the array is sorted.</li>
+            </ol>
+
+            <h3>Time Complexity:</h3>
+            <p>Best Case: O(n), Average Case: O(n²), Worst Case: O(n²)</p>
+            <br/>
+            <p>Detailed visualization:</p>
+            <img src="bubble_sort.gif" alt="Bubble Sort Visualization" />
+            
+            <br/>
+
+            <h3>Code Example:</h3>
+            <pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+void bubbleSort(int arr[], int n) {
+    for (int i = 0; i < n - 1; i++) {
+        for (int j = 0; j < n - i - 1; j++) {
+            if (arr[j] &gt; arr[j + 1]) {
+                swap(arr[j], arr[j + 1]);
+            }
+        }
+    }
+}
+
+int main() {
+    int arr[] = {64, 34, 25, 12, 22, 11, 90};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    bubbleSort(arr, n);
+
+    cout &lt;&lt; "Sorted array: ";
+    for (int i = 0; i &lt; n; i++)
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    return 0;
+}
+            </pre>
+    
+        </section>
+    </main>
+    <footer>
+        <p> Understand Algorithm With Ease</p>
+    </footer>
+</body>
+</html>

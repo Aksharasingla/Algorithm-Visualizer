@@ -1,0 +1,142 @@
+/* Base styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f9;
+    color: #333;
+}
+
+header {
+    background: #007acc;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+}
+
+h1 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.controls {
+    margin: 20px auto;
+    text-align: center;
+}
+
+.controls label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #007acc;
+}
+
+.controls input[type="text"],
+.controls select {
+    width: 300px;
+    padding: 8px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.controls button {
+    padding: 10px 20px;
+    border: none;
+    background-color: #007acc;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.2s ease;
+}
+
+.controls button:hover {
+    background-color: #005fa3;
+}
+
+/* Visualizer container */
+.visualizer {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin: 30px auto;
+    height: 400px;
+    width: 90%;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    background-color: #fff;
+    padding: 10px;
+    overflow-x: auto;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Bars for sorting/trapping water */
+.bar {
+    display: inline-block;
+    margin: 0 2px;
+    background-color: #4CAF50;
+    width: 30px;
+    transition: all 0.3s ease;
+}
+
+/* Highlight current comparison */
+.bar.highlight {
+    background-color: #ff4d4d;
+}
+
+/* Optional: info text below visualizer */
+.visualizer-info {
+    text-align: center;
+    margin-top: 15px;
+    color: #007acc;
+    font-weight: bold;
+}
+
+.visualizer-legend {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #333;
+}
+
+.legend-box {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    margin: 0 5px 0 15px;
+    border: 1px solid #000;
+    vertical-align: middle;
+}
+
+
+/* Responsive for smaller screens */
+@media(max-width: 600px){
+    .controls input[type="text"],
+    .controls select {
+        width: 90%;
+    }
+    .bar {
+        width: 20px;
+        margin: 0 1px;
+    }
+}
+
+\nav {
+    background: #333;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+}

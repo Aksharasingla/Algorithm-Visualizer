@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sort Linked List - EasyAlgo</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Sort Linked List</h1>
+        <p>Learn how to sort a linked list.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="searchll.html">Searching in Linked List</a></li>
+            <li><a href="insertll.html">Insertion in Linked List</a></li>
+            <li><a href="deletell.html">Deletion in Linked List</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="sort-ll">
+            <h2>Sorting a Linked List</h2>
+            <p>Sorting a linked list involves arranging the nodes in a specified order. Common methods include Bubble Sort, Merge Sort, and Insertion Sort. Sorting can be done in-place or by creating a new sorted list.</p>
+
+            <h3>Common Sorting Algorithms:</h3>
+            <ul>
+                <li><strong>Bubble Sort:</strong> Repeatedly steps through the list, compares adjacent nodes, and swaps them if they are in the wrong order.</li>
+                <li><strong>Merge Sort:</strong> Divides the linked list into halves, sorts each half, and merges the sorted halves.</li>
+                <li><strong>Insertion Sort:</strong> Builds a sorted list one node at a time, inserting nodes into their correct position.</li>
+            </ul>
+
+            <h3>Example:</h3>
+            <p>Given a linked list: 4 -> 2 -> 3 -> 1, after sorting it becomes: 1 -> 2 -> 3 -> 4.</p>
+            
+            <br/>
+            <img src="./sortingll.gif"/>
+            <br/>
+
+            <h3>Code Example (Bubble Sort):</h3>
+            <pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+// Definition for singly-linked list.
+struct ListNode {
+    int val;
+    ListNode *next;
+    ListNode(int x) : val(x), next(nullptr) {}
+};
+
+// Sort the linked list using Bubble Sort
+void bubbleSort(ListNode* head) {
+    if (!head) return;
+
+    bool swapped;
+    do {
+        swapped = false;
+        ListNode* current = head;
+        while (current->next) {
+            if (current->val > current->next->val) {
+                swap(current->val, current->next->val);
+                swapped = true;
+            }
+            current = current->next;
+        }
+    } while (swapped);
+}
+
+int main() {
+    ListNode* head = new ListNode(4);
+    head->next = new ListNode(2);
+    head->next->next = new ListNode(3);
+    head->next->next->next = new ListNode(1);
+
+    bubbleSort(head);
+
+    // Print sorted list
+    ListNode* current = head;
+    while (current) {
+        cout &lt;&lt; current->val &lt;&lt; " ";
+        current = current->next;
+    }
+    cout &lt;&lt; endl;
+
+    return 0;
+}
+            </pre>
+        </section>
+    </main>
+    <footer>
+        <p> Understand Algorithm With Ease</p>
+    </footer>
+</body>
+</html>

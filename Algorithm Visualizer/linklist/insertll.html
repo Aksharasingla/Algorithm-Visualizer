@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insert Linked List - EasyAlgo</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Insert Linked List</h1>
+        <p>Learn how to insert nodes into a linked list.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="sortll.html">Sorting in Linked List</a></li>
+            <li><a href="searchll.html">Searching in Linked List</a></li>
+            <li><a href="deletell.html">Deletion in Linked List</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="insert-ll">
+            <h2>Insertion in a Linked List</h2>
+            <p>Inserting a node involves adding a new node to the linked list. This can be done at the beginning, at the end, or at a specific position.</p>
+
+            <h3>Types of Insertion:</h3>
+            <ul>
+                <li><strong>At the Beginning:</strong> New node becomes the new head.</li>
+                <li><strong>At the End:</strong> Traverse to the last node and link it to the new node.</li>
+                <li><strong>At a Specific Position:</strong> Traverse to the desired position and link the new node accordingly.</li>
+            </ul>
+
+            <h3>Example:</h3>
+            <p>Inserting '5' into the list: 1 -> 2 -> 3 becomes: 1 -> 5 -> 2 -> 3.</p>
+
+            <br/>
+            <img src="./atgiveninsert.webp"/>
+            <br/>
+            
+            <h3>Code Example (Insert After n Position):</h3>
+            <pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+// Definition for singly-linked list.
+struct ListNode {
+    int val;
+    ListNode *next;
+    ListNode(int x) : val(x), next(nullptr) {}
+};
+
+// Function to insert a new node with a given value after a specific position
+void insertAfter(ListNode*& head, int position, int value) {
+    ListNode* newNode = new ListNode(value); // Create a new node
+    ListNode* current = head;
+
+    // Traverse to the node at the specified position
+    for (int i = 0; current != nullptr && i < position; i++) {
+        current = current->next;
+    }
+
+    // If current is null, position is out of bounds
+    if (current == nullptr) {
+        cout &lt;&lt; "Position out of bounds." &lt;&lt; endl;
+        delete newNode; // Clean up the new node
+        return;
+    }
+
+    // Insert the new node after the current node
+    newNode->next = current->next; // Link new node to the next node
+    current->next = newNode; // Link current node to the new node
+}
+
+int main() {
+    // Creating a linked list: 1 -> 2 -> 3
+    ListNode* head = new ListNode(1);
+    head->next = new ListNode(2);
+    head->next->next = new ListNode(3);
+
+    // Insert '5' after position 1 (after the first node)
+    insertAfter(head, 1, 5); // List becomes: 1 -> 5 -> 2 -> 3
+
+    // Print the updated list
+    ListNode* current = head;
+    while (current) {
+        cout &lt;&lt; current->val &lt;&lt; " -> ";
+        current = current->next;
+    }
+    cout &lt;&lt; "nullptr" &lt;&lt; endl;
+
+    // Clean up the linked list (not shown for brevity)
+    return 0;
+}
+            </pre>
+            <h3>Code Example (Insert At Head):</h3>
+            <pre>
+                #include &lt;iostream&gt
+                // Definition of a Node in the linked list
+                struct Node {
+                    int data;       // Data part of the node
+                    Node* next;    // Pointer to the next node
+                
+                    // Constructor to initialize a new node
+                    Node(int val) : data(val), next(nullptr) {}
+                };
+                
+                // Class to represent the linked list
+                class LinkedList {
+                public:
+                    Node* head;    // Pointer to the head of the list
+                
+                    // Constructor to initialize the linked list
+                    LinkedList() : head(nullptr) {}
+                
+                    // Function to insert a new node at the head of the list
+                    void insertAtHead(int value) {
+                        Node* newNode = new Node(value); // Create a new node
+                        newNode->next = head;            // Point new node to current head
+                        head = newNode;                  // Update head to new node
+                    }
+                
+                    // Function to print the linked list
+                    void printList() {
+                        Node* temp = head;
+                        while (temp) {
+                            std::cout << temp->data << " -> ";
+                            temp = temp->next;
+                        }
+                        std::cout << "nullptr" << std::endl; // Indicate end of list
+                    }
+                };
+                
+                int main() {
+                    LinkedList list;
+                
+                    list.insertAtHead(10);
+                    list.insertAtHead(20);
+                    list.insertAtHead(30);
+                
+                    std::cout << "Linked List: ";
+                    list.printList(); // Output: 30 -> 20 -> 10 -> nullptr
+                
+                    return 0;
+                }
+                
+            </pre>
+        </section>
+    </main>
+    <footer>
+        <p> Understand Algorithm With Ease</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post-order Traversal - EasyAlgo</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Post-order Traversal</h1>
+        <p>Learn how to perform post-order traversal on a binary tree.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="pre.html">Pre-order Traversal</a></li>
+            <li><a href="in.html">In-order Traversal</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="post-order">
+            <h2>Post-order Traversal</h2>
+            <p>In post-order traversal, the nodes are recursively visited in this order: left subtree, right subtree, root.</p>
+
+            <h3>Example Tree:</h3>
+            <pre>
+                1
+               / \
+              2   3
+             / \
+            4   5
+            </pre>
+            <p>The post-order traversal of this tree is: 4, 5, 2, 3, 1.</p>
+
+            <br/>
+            <img src="./postorder_iterative.gif"/>
+            <br/>
+            <h3>Post-order Traversal Code in C++</h3>
+            <pre>
+<code>
+#include &lt;iostream&gt;
+using namespace std;
+
+struct Node {
+    int data;
+    Node* left;
+    Node* right;
+};
+
+void postOrder(Node* node) {
+    if (node == NULL) return;            // Base case: if the node is NULL
+    postOrder(node-&gt;left);              // Traverse the left subtree
+    postOrder(node-&gt;right);             // Traverse the right subtree
+    cout &lt;&lt; node-&gt;data &lt;&lt; " "; // Print the root data
+}
+
+// Example usage
+int main() {
+    Node* root = new Node{1, nullptr, nullptr};
+    root-&gt;left = new Node{2, nullptr, nullptr};
+    root-&gt;right = new Node{3, nullptr, nullptr};
+    root-&gt;left-&gt;left = new Node{4, nullptr, nullptr};
+    root-&gt;left-&gt;right = new Node{5, nullptr, nullptr};
+
+    cout &lt;&lt; "Post-order traversal of binary tree: ";
+    postOrder(root);
+    cout &lt;&lt; endl;
+
+    return 0;
+}
+</code>
+            </pre>
+        </section>
+    </main>
+    <footer>
+        <p> Understand Algorithm With Ease</p>
+    </footer>
+</body>
+</html>

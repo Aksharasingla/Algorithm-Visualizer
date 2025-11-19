@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Linked List - EasyAlgo</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Delete Linked List</h1>
+        <p>Learn how to delete nodes from a linked list.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="sortll.html">Sorting in Linked List</a></li>
+            <li><a href="searchll.html">Searching in Linked List</a></li>
+            <li><a href="insertll.html">Insertion in Linked List</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="delete-ll">
+            <h2>Deletion in a Linked List</h2>
+            <p>Deletion of a node involves removing a node from the linked list and linking the previous node to the next node.</p>
+
+            <h3>Types of Deletion:</h3>
+            <ul>
+                <li><strong>Delete from the Beginning:</strong> Remove the head node and update the head to the next node.</li>
+                <li><strong>Delete from the End:</strong> Traverse to the second last node and set its next pointer to null.</li>
+                <li><strong>Delete from a Specific Position:</strong> Find the node to be deleted and adjust the pointers accordingly.</li>
+            </ul>
+
+            <h3>Example:</h3>
+            <p>Deleting '3' from the list: 1 -> 2 -> 3 -> 4 becomes: 1 -> 2 -> 4.</p>
+
+            <br/>
+            <img src="./deletellimg.png"/>
+            <br/>
+
+            <h3>Code Example (Delete n-th Node):</h3>
+            <pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+// Definition for singly-linked list.
+struct ListNode {
+    int val;
+    ListNode *next;
+    ListNode(int x) : val(x), next(nullptr) {}
+};
+
+// Function to delete the n-th node from the linked list
+void deleteNode(ListNode*& head, int position) {
+    if (head == nullptr) {
+        cout &lt;&lt; "List is empty." &lt;&lt; endl;
+        return;
+    }
+
+    ListNode* temp = head;
+
+    // If head needs to be removed
+    if (position == 0) {
+        head = temp->next; // Change head
+        delete temp; // Free old head
+        return;
+    }
+
+    // Find the previous node of the node to be deleted
+    for (int i = 0; temp != nullptr && i < position - 1; i++) {
+        temp = temp->next;
+    }
+
+    // If position is more than number of nodes
+    if (temp == nullptr || temp->next == nullptr) {
+        cout &lt;&lt; "Position out of bounds." &lt;&lt; endl;
+        return;
+    }
+
+    // Node temp->next is the node to be deleted
+    ListNode* next = temp->next->next; // Store pointer to next of node to be deleted
+    delete temp->next; // Free memory
+    temp->next = next; // Unlink the deleted node from the list
+}
+
+int main() {
+    // Creating a linked list: 1 -> 2 -> 3 -> 4
+    ListNode* head = new ListNode(1);
+    head->next = new ListNode(2);
+    head->next->next = new ListNode(3);
+    head->next->next->next = new ListNode(4);
+
+    // Delete the node at position 2 (value '3')
+    deleteNode(head, 2); // List becomes: 1 -> 2 -> 4
+
+    // Print the updated list
+    ListNode* current = head;
+    while (current) {
+        cout &lt;&lt; current->val &lt;&lt; " -> ";
+        current = current->next;
+    }
+    cout &lt;&lt; "nullptr" &lt;&lt; endl;
+
+    // Clean up the linked list (not shown for brevity)
+    return 0;
+}
+            </pre>
+
+            <h3>Code Example (Delete Head Node):</h3>
+            <pre>
+                node* deletehead(node*& head){
+                if(head==nullptr || head->next==nullptr){
+                    return head;
+                }
+                head=head->next;
+                return head;
+            }
+            </pre>
+                
+                
+
+        </section>
+    </main>
+    <footer>
+        <p> Understand Algorithm With Ease</p>
+    </footer>
+</body>
+</html>

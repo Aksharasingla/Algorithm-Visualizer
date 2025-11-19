@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linear Search - EasyAlgo</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Linear Search</h1>
+        <p>Learn how Linear Search works.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="linear-search">
+            <h2>What is Linear Search?</h2>
+            <p>Linear Search is a simple search algorithm that checks each element in a list or array sequentially until the desired element is found or the list ends.</p>
+
+            <h3>Algorithm Steps:</h3>
+            <ol>
+                <li>Start from the first element and compare it with the target value.</li>
+                <li>If the target is found, return the index of the element.</li>
+                <li>If the target is not found, move to the next element and repeat.</li>
+                <li>Continue until the end of the list is reached.</li>
+            </ol>
+
+            <h3>Time Complexity:</h3>
+            <p>Best Case: O(1), Average Case: O(n), Worst Case: O(n)</p>
+
+            <br/>
+            <img src="./linear.html"/>
+            <br/>
+
+            <h3>Code Example:</h3>
+            <pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+int linearSearch(int arr[], int size, int target) {
+    for (int i = 0; i &lt; size; i++) {
+        if (arr[i] == target) {
+            return i; // return the index if found
+        }
+    }
+    return -1; // return -1 if not found
+}
+
+int main() {
+    int arr[] = {3, 5, 7, 9};
+    int target = 7;
+    int size = sizeof(arr) / sizeof(arr[0]);
+
+    int result = linearSearch(arr, size, target);
+    if (result != -1) {
+        cout &lt;&lt; "Element found at index: " &lt;&lt; result &lt;&lt; endl;
+    } else {
+        cout &lt;&lt; "Element not found." &lt;&lt; endl;
+    }
+    return 0;
+}
+            </pre>
+
+            <h3>Example:</h3>
+            <p>To search for the number 7 in the array [3, 5, 7, 9], the algorithm will compare each element sequentially until it finds the target.</p>
+        </section>
+    </main>
+    <footer>
+        <p> Understand Algorithm With Ease</p>
+    </footer>
+</body>
+</html>

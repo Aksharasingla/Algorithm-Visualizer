@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Sort - EasyAlgo</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Quick Sort</h1>
+        <p>Learn how Quick Sort works.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="quick-sort">
+            <h2>What is Quick Sort?</h2>
+            <p>Quick Sort is an efficient, divide-and-conquer sorting algorithm that selects a 'pivot' element from the array and partitions the other elements into two sub-arrays, according to whether they are less than or greater than the pivot.</p>
+
+            <h3>Algorithm Steps:</h3>
+            <ol>
+                <li>Choose a pivot element from the array.</li>
+                <li>Partition the array into two sub-arrays: elements less than the pivot and elements greater than the pivot.</li>
+                <li>Recursively apply the above steps to the sub-arrays.</li>
+            </ol>
+
+            <h3>Time Complexity:</h3>
+            <p>Best Case: O(n log n), Average Case: O(n log n), Worst Case: O(n²)</p>
+
+            <br/>
+            <img src="./quick_sort_partition_animation.gif"/>
+            <br/>
+
+            <h3>Code Example:</h3>
+            <pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+int partition(int arr[], int low, int high) {
+    int pivot = arr[high]; // pivot
+    int i = (low - 1); // Index of smaller element
+    for (int j = low; j &lt; high; j++) {
+        // If current element is smaller than or equal to pivot
+        if (arr[j] &lt;= pivot) {
+            i++; // increment index of smaller element
+            swap(arr[i], arr[j]);
+        }
+    }
+    swap(arr[i + 1], arr[high]);
+    return (i + 1);
+}
+
+void quickSort(int arr[], int low, int high) {
+    if (low &lt; high) {
+        int pi = partition(arr, low, high);
+        quickSort(arr, low, pi - 1); // Before pi
+        quickSort(arr, pi + 1, high); // After pi
+    }
+}
+
+int main() {
+    int arr[] = {10, 80, 30, 90, 40, 50, 70};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    quickSort(arr, 0, n - 1);
+
+    cout &lt;&lt; "Sorted array: ";
+    for (int i = 0; i &lt; n; i++)
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    return 0;
+}
+            </pre>
+
+            <h3>Example:</h3>
+            <p>Consider the array [10, 80, 30, 90, 40, 50, 70]. Choosing 50 as the pivot will partition the array into two parts, and the process will repeat for the sub-arrays.</p>
+        </section>
+    </main>
+    <footer>
+        <p> Understand Algorithm With Ease</p>
+    </footer>
+</body>
+</html>

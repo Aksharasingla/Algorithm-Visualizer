@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selection Sort - EasyAlgo</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Selection Sort</h1>
+        <p>Learn how Selection Sort works.</p>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../contact.html">Contact</a></li>
+        </ul>
+    </nav>
+    <main>
+        <section id="selection-sort">
+            <h2>What is Selection Sort?</h2>
+            <p>Selection Sort is an in-place comparison sorting algorithm. It divides the input list into two parts: the sorted part and the unsorted part. It repeatedly selects the smallest (or largest, depending on the order) element from the unsorted part and moves it to the end of the sorted part.</p>
+
+            <h3>Algorithm Steps:</h3>
+            <ol>
+                <li>Start with the first element as the minimum.</li>
+                <li>Compare the minimum with the next element.</li>
+                <li>If a smaller element is found, update the minimum.</li>
+                <li>Swap the minimum with the first element of the unsorted part.</li>
+                <li>Repeat the process for the remaining unsorted elements.</li>
+            </ol>
+
+            <h3>Time Complexity:</h3>
+            <p>Best Case: O(n²), Average Case: O(n²), Worst Case: O(n²)</p>
+            <br/>
+            <img src="./selection-sort.gif"/>
+            <br/>
+            <h3>Code Example:</h3>
+            <pre>
+#include &lt;iostream&gt;
+using namespace std;
+
+void selectionSort(int arr[], int n) {
+    for (int i = 0; i &lt; n - 1; i++) {
+        int minIndex = i;
+        for (int j = i + 1; j &lt; n; j++) {
+            if (arr[j] &lt; arr[minIndex]) {
+                minIndex = j;
+            }
+        }
+        swap(arr[minIndex], arr[i]);
+    }
+}
+
+int main() {
+    int arr[] = {64, 25, 12, 22, 11};
+    int n = sizeof(arr) / sizeof(arr[0]);
+
+    selectionSort(arr, n);
+
+    cout &lt;&lt; "Sorted array: ";
+    for (int i = 0; i &lt; n; i++)
+        cout &lt;&lt; arr[i] &lt;&lt; " ";
+    return 0;
+}
+            </pre>
+
+            <h3>Example:</h3>
+            <p>Consider the array [64, 25, 12, 22, 11]. The algorithm selects 11 as the minimum and swaps it with the first element.</p>
+        </section>
+    </main>
+    <footer>
+        <p> Understand Algorithm With Ease</p>
+    </footer>
+</body>
+</html>
